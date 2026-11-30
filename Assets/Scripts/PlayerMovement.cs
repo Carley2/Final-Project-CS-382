@@ -13,12 +13,14 @@ public class PlayerMovement : MonoBehaviour
     public int maxJumps = 2;
 
     private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
     private int jumpsRemaining;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         jumpsRemaining = maxJumps;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -30,6 +32,14 @@ public class PlayerMovement : MonoBehaviour
             moveX * moveSpeed,
             rb.velocity.y
         );
+        if (moveX < 0) {
+            spriteRenderer.flipX = true;  // Face left
+        }else if (moveX > 0) {
+            spriteRenderer.flipX = false; // Face right
+        }
+
+
+       
 
         // Jump using Up Arrow, W, or Spacebar
         if ((Input.GetKeyDown(KeyCode.UpArrow) ||
@@ -42,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
 
         CheckForFall();
     }
+
+
 
     void Jump()
     {

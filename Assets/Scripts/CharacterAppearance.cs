@@ -12,6 +12,7 @@ public class CharacterAppearance : MonoBehaviour
         SpriteRenderer spriteRenderer =
             GetComponent<SpriteRenderer>();
 
+
         if (spriteRenderer != null &&
             selectedCharacter >= 0 &&
             selectedCharacter < characters.Length)
