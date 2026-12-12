@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -37,31 +38,30 @@ public class FinishLine : MonoBehaviour
             string currentScene =
                 SceneManager.GetActiveScene().name;
 
-            // SAVE LEVEL COMPLETION
-            if (currentScene == "Level1")
+            // Get the current level number
+            string levelString = currentScene.Replace("Level", "");
+
+            int currentLevel;
+
+            if (!int.TryParse(levelString, out currentLevel))
             {
-                LevelProgress.MarkLevelCompleted(1);
-            }
-            else if (currentScene == "Level2")
-            {
-                LevelProgress.MarkLevelCompleted(2);
-            }
-            else if (currentScene == "Level3")
-            {
-                LevelProgress.MarkLevelCompleted(3);
+                Debug.LogError("Could not determine current level!");
+                return;
             }
 
-            if (currentScene == "Level3")
+            // Save level completion
+            LevelProgress.MarkLevelCompleted(currentLevel);
+
+            // Level 8 is the final level
+            if (currentLevel == 8)
             {
-                // Final level completed!
                 if (victoryPanel != null)
                     victoryPanel.SetActive(true);
 
-                Debug.Log("YOU WIN! All levels completed!");
+                Debug.Log("YOU WIN! All 8 levels completed!");
             }
             else
             {
-                // Level 1 or Level 2 completed
                 if (levelCompleteText != null)
                     levelCompleteText.gameObject.SetActive(true);
 
@@ -87,10 +87,32 @@ public class FinishLine : MonoBehaviour
         }
     }
 
+    public void LoadNextLevel()
+    {
+        Time.timeScale = 1f;
+
+        string currentScene =
+            SceneManager.GetActiveScene().name;
+
+        int currentLevel;
+
+        if (int.TryParse(
+            currentScene.Replace("Level", ""),
+            out currentLevel))
+        {
+            if (currentLevel < 8)
+            {
+                SceneManager.LoadScene("Level" + (currentLevel + 1));
+            }
+        }
+    }
+
     public void RestartGame()
     {
         Time.timeScale = 1f;
         LevelProgress.ResetProgress();
+
         SceneManager.LoadScene("CharacterSelection");
     }
 }
+

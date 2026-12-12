@@ -1,7 +1,10 @@
+
 using UnityEngine;
 
 public static class LevelProgress
 {
+    public static int totalLevels = 8;
+
     public static void MarkLevelCompleted(int level)
     {
         PlayerPrefs.SetInt("Level" + level + "Completed", 1);
@@ -23,9 +26,10 @@ public static class LevelProgress
 
     public static void ResetProgress()
     {
-        PlayerPrefs.DeleteKey("Level1Completed");
-        PlayerPrefs.DeleteKey("Level2Completed");
-        PlayerPrefs.DeleteKey("Level3Completed");
+        for (int i = 1; i <= totalLevels; i++)
+        {
+            PlayerPrefs.DeleteKey("Level" + i + "Completed");
+        }
 
         PlayerPrefs.Save();
     }

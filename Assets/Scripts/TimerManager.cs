@@ -11,7 +11,7 @@ public class TimerManager : MonoBehaviour
     public PlayerDeath playerDeath;
 
     private float timeRemaining;
-    private bool timerRunning = true;
+    private bool timerRunning = false;
 
     void Start()
     {
@@ -30,7 +30,6 @@ public class TimerManager : MonoBehaviour
         {
             timeRemaining = 0f;
             UpdateTimerDisplay();
-
             timerRunning = false;
 
             Debug.Log("Time ran out! Player died!");
@@ -50,7 +49,15 @@ public class TimerManager : MonoBehaviour
     {
         int seconds = Mathf.CeilToInt(timeRemaining);
 
-        timerText.text = "Time: " + seconds;
+        if (timerText != null)
+        {
+            timerText.text = "Time: " + seconds;
+        }
+    }
+
+    public void StartTimer()
+    {
+        timerRunning = true;
     }
 
     public void StopTimer()

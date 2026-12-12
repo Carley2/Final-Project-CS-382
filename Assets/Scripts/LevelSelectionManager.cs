@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -6,29 +7,44 @@ using UnityEngine.SceneManagement;
 public class LevelSelectionManager : MonoBehaviour
 {
     [Header("Level Buttons")]
-    public Button level1Button;
-    public Button level2Button;
-    public Button level3Button;
+    public Button[] levelButtons = new Button[8];
 
     [Header("Level Status Text")]
-    public TMP_Text level1Status;
-    public TMP_Text level2Status;
-    public TMP_Text level3Status;
+    public TMP_Text[] levelStatusTexts = new TMP_Text[8];
 
     void Start()
     {
         UpdateLevelSelection();
 
-        level1Button.onClick.AddListener(() => LoadLevel("Level1"));
-        level2Button.onClick.AddListener(() => LoadLevel("Level2"));
-        level3Button.onClick.AddListener(() => LoadLevel("Level3"));
+        for (int i = 0; i < levelButtons.Length; i++)
+        {
+            int levelNumber = i + 1;
+
+            if (levelButtons[i] != null)
+            {
+                levelButtons[i].onClick.AddListener(
+                    () => LoadLevel(levelNumber)
+                );
+            }
+        }
     }
 
     void UpdateLevelSelection()
     {
-        UpdateButton(level1Button, level1Status, 1);
-        UpdateButton(level2Button, level2Status, 2);
-        UpdateButton(level3Button, level3Status, 3);
+        for (int i = 0; i < levelButtons.Length; i++)
+        {
+            int levelNumber = i + 1;
+
+            if (levelButtons[i] != null)
+            {
+                UpdateButton(
+                    levelButtons[i],
+                    i < levelStatusTexts.Length
+                        ? levelStatusTexts[i] : null,
+                    levelNumber
+                );
+            }
+        }
     }
 
     void UpdateButton(Button button, TMP_Text status, int level)
@@ -38,23 +54,27 @@ public class LevelSelectionManager : MonoBehaviour
 
         button.interactable = unlocked;
 
-        if (completed)
+        if (status != null)
         {
-            status.text = " COMPLETED";
-        }
-        else if (unlocked)
-        {
-            status.text = "NOT COMPLETED";
-        }
-        else
-        {
-            status.text = " LOCKED";
+            if (completed)
+                status.text = "COMPLETED";
+            else if (unlocked)
+                status.text = "NOT COMPLETED";
+            else
+                status.text = "LOCKED";
         }
     }
 
-    void LoadLevel(string sceneName)
+    void LoadLevel(int levelNumber)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+
+        SceneManager.LoadScene("Level" + levelNumber);
+    }
+
+    public void GoBack()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("CharacterSelection");
     }
 }

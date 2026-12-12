@@ -114,3 +114,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30995805cace9884bbadbba084402527, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinSound: {fileID: 8300000, guid: f3ef8727292c91e40b1d835de409bd8e, type: 3}

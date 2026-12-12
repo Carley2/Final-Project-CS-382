@@ -149,7 +149,7 @@ CapsuleCollider2D:
   m_GameObject: {fileID: 8097888149519665072}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 04009573d0ce1e949bad9a3e6301c386, type: 2}
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
